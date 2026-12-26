@@ -1,0 +1,46 @@
+#  stage 1 
+
+FROM node:22-alpine  as buiding 
+
+WORKDIR /builder-app
+
+#  copy all package .json file also package .lock.json file 
+COPY package*.json ./
+
+RUN npm install 
+
+#  copy the source code 
+COPY . .
+
+#  COMPILE THE TYPE SCRIPT 
+RUN npm run build  
+
+#  stage 2 
+
+FROM node:24-slim as production 
+
+# /  create the workdir  
+
+WORKDIR /app
+
+
+#  copy the packega file form builder  
+COPY  --from=buiding /builder-app/package*.json ./
+
+
+#  run only production dependies 
+
+RUN npm ci --omit=dev
+
+
+#  copy the compile javascript 
+
+COPY  --from=buiding /builder-app/dist ./dist
+
+
+#  start server 
+CMD ["node", "dist/server.js"]
+
+
+
+
