@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
 
-const tokenSchema = new Schema({
+export const tokenSchema = new Schema({
   doctorId: { type: Schema.Types.ObjectId, ref: "Doctor", required: true },
   date: { type: String, required: true, trim: true }, // appointment day
   seq: { type: Number, default: 0 },

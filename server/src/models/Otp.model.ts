@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
 
-const otpSchema = new Schema({
+export const otpSchema = new Schema({
   phone: { type: String, required: true, trim: true, index: true },
   codeHash: { type: String, required: true, trim: true },
   attempts: { type: Number, default: 0 },

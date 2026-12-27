@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
 
-const responseSchema = new Schema({
+export const responseSchema = new Schema({
   requestId: { type: Schema.Types.ObjectId, ref: "BloodRequest", required: true },
   donorId: { type: Schema.Types.ObjectId, ref: "BloodDonor", required: true },
   status: { type: String, enum: ["notified", "accepted", "declined"], default: "notified" },

@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
 
-const reminderSchema = new Schema(
+export const reminderSchema = new Schema(
   {
     userId: {
       type: Schema.Types.ObjectId,
