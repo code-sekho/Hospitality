@@ -11,3 +11,4 @@ export async function connectDb(): Promise<void> {
 
     console.log("MongoDB connected successfully");
 }
+}
