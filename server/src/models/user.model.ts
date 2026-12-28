@@ -7,7 +7,11 @@ export const userSchema = new Schema({
   passwordHash: { type: String, required: true, select: false },
   role: { type: String, enum: ["user", "doctor", "compounder", "admin"], default: "user" },
   phoneVerified: { type: Boolean, default: false },
-  isBlocked: { type: Boolean, default: false },
+  isBlocked: { type: Boolean, default: false }, 
+  refreshTokenHash:{
+    type:String,
+    default:null
+  }
 }, { timestamps: true });
 
 export  const User = model("User", userSchema);
