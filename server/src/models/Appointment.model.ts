@@ -1,6 +1,7 @@
 import { Schema, model } from "mongoose";
 
 export const appointmentSchema = new Schema(
+const appointmentSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, ref: "User" }, // empty for walk-ins
     createdBy: { type: Schema.Types.ObjectId, ref: "User", required: true },

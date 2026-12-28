@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
 
-export const paymentSchema = new Schema({
+const paymentSchema = new Schema({
   doctorId: { type: Schema.Types.ObjectId, ref: "Doctor", required: true, index: true },
   orderId: { type: String, required: true, trim: true, unique: true },
   paymentId: { type: String, unique: true, sparse: true },

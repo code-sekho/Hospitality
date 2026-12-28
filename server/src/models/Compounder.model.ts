@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
 
-export const compounderSchema = new Schema(
+const compounderSchema = new Schema(
   {
     userId: {
       type: Schema.Types.ObjectId,

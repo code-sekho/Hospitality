@@ -1,6 +1,6 @@
 import { Schema, model } from "mongoose";
 
-export const reportSchema = new Schema({
+const reportSchema = new Schema({
   reporterId: { type: Schema.Types.ObjectId, ref: "User", required: true },
   reportedUserId: { type: Schema.Types.ObjectId, ref: "User", required: true },
   requestId: { type: Schema.Types.ObjectId, ref: "BloodRequest" },

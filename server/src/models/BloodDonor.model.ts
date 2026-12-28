@@ -1,5 +1,6 @@
 import { Schema, model } from "mongoose";
-export const pointSchema = new Schema(
+
+const pointSchema = new Schema(
   {
     type: { type: String, enum: ["Point"], required: true, default: "Point" },
     coordinates: { type: [Number], required: true }, // [longitude, latitude]
@@ -7,7 +8,7 @@ export const pointSchema = new Schema(
   { _id: false },
 );
 
-export const donorSchema = new Schema(
+const donorSchema = new Schema(
   {
     userId: {
       type: Schema.Types.ObjectId,
